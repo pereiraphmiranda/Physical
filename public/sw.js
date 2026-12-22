@@ -1,10 +1,10 @@
 // Guarda o app no aparelho para abrir sem internet
-const C = 'physical-v2', IMG = 'physical-img';
+const C = 'physical-v3', IMG = 'physical-img';
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const c = await caches.open(C), r = await fetch('/', { cache: 'reload' }), html = await r.clone().text();
   await c.put('/', r);
   const files = [...new Set([...html.matchAll(/\/_next\/static\/[^"'\\\s)]+/g)].map((m) => m[0]))];
-  await Promise.allSettled([...files, '/manifest.webmanifest', '/icon-192.png', ...['vellane', 'verily', 'creato-400', 'creato-500', 'creato-700'].map((f) => `/fonts/${f}.woff2`)].map((f) => c.add(f)));
+  await Promise.allSettled([...files, '/manifest.webmanifest', '/icon-braco-192.png', ...['vellane', 'verily', 'creato-400', 'creato-500', 'creato-700'].map((f) => `/fonts/${f}.woff2`)].map((f) => c.add(f)));
   self.skipWaiting();
 })()));
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== C && k !== IMG) await caches.delete(k); await self.clients.claim(); })()));
