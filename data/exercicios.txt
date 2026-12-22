@@ -1,0 +1,367 @@
+# supino wr
+Barbell_Bench_Press_-_Medium_Grip|Supino reto com barra
+Barbell_Incline_Bench_Press_-_Medium_Grip|Supino inclinado com barra
+Decline_Barbell_Bench_Press|Supino declinado com barra
+Wide-Grip_Barbell_Bench_Press|Supino reto pegada aberta
+Dumbbell_Bench_Press|Supino reto com halteres
+Dumbbell_Bench_Press_with_Neutral_Grip|Supino com halteres pegada neutra
+Incline_Dumbbell_Press|Supino inclinado com halteres
+Incline_Dumbbell_Bench_With_Palms_Facing_In|Supino inclinado com halteres pegada neutra
+Decline_Dumbbell_Bench_Press|Supino declinado com halteres
+One_Arm_Dumbbell_Bench_Press|Supino unilateral com halter
+Machine_Bench_Press|Supino na máquina
+Leverage_Chest_Press|Supino articulado
+Leverage_Incline_Chest_Press|Supino inclinado articulado
+Leverage_Decline_Chest_Press|Supino declinado articulado
+Smith_Machine_Bench_Press|Supino reto no Smith
+Smith_Machine_Incline_Bench_Press|Supino inclinado no Smith
+Smith_Machine_Decline_Press|Supino declinado no Smith
+Cable_Chest_Press|Supino no cabo
+Incline_Cable_Chest_Press|Supino inclinado no cabo
+Standing_Cable_Chest_Press|Supino em pé no cabo
+One-Arm_Kettlebell_Floor_Press|Supino no chão com kettlebell
+Bench_Press_-_Powerlifting|Supino estilo powerlifting
+Close-Grip_Barbell_Bench_Press|Supino pegada fechada
+Close-Grip_Dumbbell_Press|Supino fechado com halteres
+Smith_Machine_Close-Grip_Bench_Press|Supino fechado no Smith
+Floor_Press|Supino no chão com barra
+Dumbbell_Floor_Press|Supino no chão com halteres
+Pin_Presses|Supino a partir dos pinos
+Svend_Press|Svend press com anilha
+# flexao bw
+Pushups|Flexão de braço
+Incline_Push-Up|Flexão inclinada
+Decline_Push-Up|Flexão declinada
+Push-Up_Wide|Flexão aberta
+Push-Ups_-_Close_Triceps_Position|Flexão fechada
+Push_Up_to_Side_Plank|Flexão com prancha lateral
+Single-Arm_Push-Up|Flexão com um braço
+Suspended_Push-Up|Flexão na fita suspensa
+Handstand_Push-Ups|Flexão em parada de mão
+# mergulho bw
+Dips_-_Chest_Version|Paralelas para peito
+Dips_-_Triceps_Version|Paralelas para tríceps
+Bench_Dips|Mergulho no banco
+Weighted_Bench_Dip|Mergulho no banco com carga
+Ring_Dips|Mergulho nas argolas
+# mergulhomaq wr
+Dip_Machine|Mergulho na máquina
+# crucifixo wr
+Dumbbell_Flyes|Crucifixo reto com halteres
+Incline_Dumbbell_Flyes|Crucifixo inclinado com halteres
+Decline_Dumbbell_Flyes|Crucifixo declinado com halteres
+Butterfly|Voador (peck deck)
+Cable_Crossover|Crossover na polia alta
+Low_Cable_Crossover|Crossover na polia baixa
+Single-Arm_Cable_Crossover|Crossover unilateral
+Flat_Bench_Cable_Flyes|Crucifixo reto no cabo
+Incline_Cable_Flye|Crucifixo inclinado no cabo
+# pullover wr
+Bent-Arm_Dumbbell_Pullover|Pullover com halter
+Bent-Arm_Barbell_Pullover|Pullover com barra
+Straight-Arm_Pulldown|Pulldown braço estendido com barra
+Rope_Straight-Arm_Pulldown|Pulldown braço estendido com corda
+# puxada wr
+Wide-Grip_Lat_Pulldown|Puxada frontal aberta
+Close-Grip_Front_Lat_Pulldown|Puxada frontal fechada
+V-Bar_Pulldown|Puxada com triângulo
+Underhand_Cable_Pulldowns|Puxada supinada
+Full_Range-Of-Motion_Lat_Pulldown|Puxada bilateral com cabos
+One_Arm_Lat_Pulldown|Puxada unilateral
+Kneeling_High_Pulley_Row|Puxada ajoelhado na polia alta
+Wide-Grip_Pulldown_Behind_The_Neck|Puxada por trás
+# barrafixa bw
+Pullups|Barra fixa pronada
+Chin-Up|Barra fixa supinada
+V-Bar_Pullup|Barra fixa com triângulo
+Weighted_Pull_Ups|Barra fixa com carga
+Band_Assisted_Pull-Up|Barra fixa com elástico
+Mixed_Grip_Chin|Barra fixa pegada mista
+Muscle_Up|Muscle-up
+Scapular_Pull-Up|Barra fixa escapular
+# remada wr
+Bent_Over_Barbell_Row|Remada curvada com barra
+Reverse_Grip_Bent-Over_Rows|Remada curvada supinada
+Bent_Over_Two-Dumbbell_Row|Remada curvada com halteres
+One-Arm_Dumbbell_Row|Remada unilateral (serrote)
+Dumbbell_Incline_Row|Remada no banco inclinado
+Seated_Cable_Rows|Remada baixa sentada
+Seated_One-arm_Cable_Pulley_Rows|Remada baixa unilateral
+Elevated_Cable_Rows|Remada elevada no cabo
+Shotgun_Row|Remada unilateral no cabo
+T-Bar_Row_with_Handle|Remada cavalinho
+Lying_T-Bar_Row|Remada cavalinho com apoio
+Bent_Over_Two-Arm_Long_Bar_Row|Remada com barra apoiada
+Leverage_High_Row|Remada alta articulada
+Leverage_Iso_Row|Remada articulada
+Smith_Machine_Bent_Over_Row|Remada curvada no Smith
+One-Arm_Kettlebell_Row|Remada unilateral com kettlebell
+Alternating_Renegade_Row|Remada renegada
+# remadacorpo bw
+Inverted_Row|Remada invertida
+Suspended_Row|Remada na fita suspensa
+# desenvolvimento wr
+Standing_Military_Press|Desenvolvimento militar em pé
+Seated_Barbell_Military_Press|Desenvolvimento militar sentado
+Barbell_Shoulder_Press|Desenvolvimento com barra
+Dumbbell_Shoulder_Press|Desenvolvimento com halteres
+Seated_Dumbbell_Press|Desenvolvimento sentado com halteres
+Standing_Dumbbell_Press|Desenvolvimento em pé com halteres
+Dumbbell_One-Arm_Shoulder_Press|Desenvolvimento unilateral com halter
+Arnold_Dumbbell_Press|Desenvolvimento Arnold
+Machine_Shoulder_Military_Press|Desenvolvimento na máquina
+Leverage_Shoulder_Press|Desenvolvimento articulado
+Smith_Machine_Overhead_Shoulder_Press|Desenvolvimento no Smith
+Cable_Shoulder_Press|Desenvolvimento no cabo
+Push_Press|Push press
+Landmine_Linear_Jammer|Desenvolvimento landmine
+Two-Arm_Kettlebell_Military_Press|Desenvolvimento com kettlebells
+Kettlebell_Thruster|Thruster com kettlebell
+# elevacao wr
+Side_Lateral_Raise|Elevação lateral com halteres
+Seated_Side_Lateral_Raise|Elevação lateral sentado
+One-Arm_Side_Laterals|Elevação lateral unilateral
+Standing_Low-Pulley_Deltoid_Raise|Elevação lateral no cabo
+Cable_Seated_Lateral_Raise|Elevação lateral sentado no cabo
+Front_Dumbbell_Raise|Elevação frontal com halteres
+Front_Cable_Raise|Elevação frontal no cabo
+Front_Plate_Raise|Elevação frontal com anilha
+Dumbbell_Scaption|Elevação no plano da escápula
+Side_Laterals_to_Front_Raise|Elevação lateral e frontal
+# remadaalta wr
+Upright_Barbell_Row|Remada alta com barra
+Standing_Dumbbell_Upright_Row|Remada alta com halteres
+Upright_Cable_Row|Remada alta no cabo
+Smith_Machine_Upright_Row|Remada alta no Smith
+# posterior wr dpost
+Reverse_Machine_Flyes|Crucifixo inverso na máquina
+Reverse_Flyes|Crucifixo inverso com halteres
+Seated_Bent-Over_Rear_Delt_Raise|Crucifixo inverso sentado
+Cable_Rear_Delt_Fly|Crucifixo inverso no cabo
+Bent_Over_Low-Pulley_Side_Lateral|Crucifixo inverso na polia baixa
+Face_Pull|Face pull
+Barbell_Rear_Delt_Row|Remada para deltoide posterior
+Cable_Rope_Rear-Delt_Rows|Remada com corda para deltoide posterior
+# rotacao wr
+External_Rotation_with_Cable|Rotação externa no cabo
+Cable_Internal_Rotation|Rotação interna no cabo
+External_Rotation|Rotação externa com halter
+Cuban_Press|Cuban press
+# encolhimento wr
+Barbell_Shrug|Encolhimento com barra
+Dumbbell_Shrug|Encolhimento com halteres
+Cable_Shrugs|Encolhimento no cabo
+Leverage_Shrug|Encolhimento articulado
+Smith_Machine_Behind_the_Back_Shrug|Encolhimento por trás no Smith
+# rosca wr
+Barbell_Curl|Rosca direta com barra
+EZ-Bar_Curl|Rosca direta com barra W
+Close-Grip_Standing_Barbell_Curl|Rosca direta pegada fechada
+Wide-Grip_Standing_Barbell_Curl|Rosca direta pegada aberta
+Drag_Curl|Rosca drag
+Dumbbell_Bicep_Curl|Rosca direta com halteres
+Dumbbell_Alternate_Bicep_Curl|Rosca alternada
+Seated_Dumbbell_Curl|Rosca sentado com halteres
+Incline_Dumbbell_Curl|Rosca inclinada
+Concentration_Curls|Rosca concentrada
+Hammer_Curls|Rosca martelo
+Cross_Body_Hammer_Curl|Rosca martelo cruzada
+Cable_Hammer_Curls_-_Rope_Attachment|Rosca martelo com corda
+Standing_Biceps_Cable_Curl|Rosca direta no cabo
+Standing_One-Arm_Cable_Curl|Rosca unilateral no cabo
+High_Cable_Curls|Rosca na polia alta
+Lying_Cable_Curl|Rosca deitado no cabo
+Preacher_Curl|Rosca Scott com barra
+One_Arm_Dumbbell_Preacher_Curl|Rosca Scott com halter
+Cable_Preacher_Curl|Rosca Scott no cabo
+Machine_Preacher_Curls|Rosca Scott na máquina
+Machine_Bicep_Curl|Rosca na máquina
+Spider_Curl|Rosca spider
+Reverse_Barbell_Curl|Rosca inversa com barra
+Reverse_Cable_Curl|Rosca inversa no cabo
+Zottman_Curl|Rosca Zottman
+# triceps wr
+Triceps_Pushdown|Tríceps na polia com barra
+Triceps_Pushdown_-_Rope_Attachment|Tríceps na polia com corda
+Triceps_Pushdown_-_V-Bar_Attachment|Tríceps na polia com barra V
+Reverse_Grip_Triceps_Pushdown|Tríceps na polia pegada inversa
+Cable_One_Arm_Tricep_Extension|Tríceps unilateral no cabo
+Triceps_Overhead_Extension_with_Rope|Tríceps francês com corda
+Cable_Lying_Triceps_Extension|Tríceps testa no cabo
+EZ-Bar_Skullcrusher|Tríceps testa com barra W
+Lying_Dumbbell_Tricep_Extension|Tríceps testa com halteres
+Decline_EZ_Bar_Triceps_Extension|Tríceps testa declinado
+Standing_Dumbbell_Triceps_Extension|Tríceps francês com halter
+Dumbbell_One-Arm_Triceps_Extension|Tríceps francês unilateral
+Seated_Triceps_Press|Tríceps francês sentado
+Standing_Overhead_Barbell_Triceps_Extension|Tríceps francês com barra
+Tricep_Dumbbell_Kickback|Tríceps coice com halter
+Tate_Press|Tate press
+JM_Press|JM press
+Machine_Triceps_Extension|Tríceps na máquina
+# punho wr
+Palms-Up_Barbell_Wrist_Curl_Over_A_Bench|Rosca de punho com barra
+Palms-Down_Wrist_Curl_Over_A_Bench|Rosca de punho inversa com barra
+Seated_Dumbbell_Palms-Up_Wrist_Curl|Rosca de punho com halteres
+Seated_Dumbbell_Palms-Down_Wrist_Curl|Rosca de punho inversa com halteres
+Cable_Wrist_Curl|Rosca de punho no cabo
+Wrist_Roller|Rolo de punho
+# pegada time
+Plate_Pinch|Pinça com anilhas
+# agachamento wr
+Barbell_Squat|Agachamento livre
+Barbell_Full_Squat|Agachamento profundo
+Front_Barbell_Squat|Agachamento frontal
+Box_Squat|Agachamento na caixa
+Overhead_Squat|Agachamento com barra acima da cabeça
+Zercher_Squats|Agachamento Zercher
+Wide_Stance_Barbell_Squat|Agachamento sumô com barra
+Smith_Machine_Squat|Agachamento no Smith
+Hack_Squat|Agachamento hack
+Barbell_Hack_Squat|Hack com barra
+Lying_Machine_Squat|Agachamento na máquina deitado
+Goblet_Squat|Agachamento goblet
+Dumbbell_Squat|Agachamento com halteres
+Plie_Dumbbell_Squat|Agachamento sumô com halter
+Front_Squats_With_Two_Kettlebells|Agachamento frontal com kettlebells
+# agachalivre bw
+Bodyweight_Squat|Agachamento sem peso
+Freehand_Jump_Squat|Agachamento com salto
+Kettlebell_Pistol_Squat|Agachamento pistol
+# legpress wr
+Leg_Press|Leg press 45°
+Narrow_Stance_Leg_Press|Leg press pés juntos
+Smith_Machine_Leg_Press|Leg press no Smith
+# avanco wr
+Barbell_Lunge|Avanço com barra
+Barbell_Walking_Lunge|Passada com barra
+Dumbbell_Lunges|Avanço com halteres
+Dumbbell_Rear_Lunge|Avanço para trás com halteres
+Split_Squat_with_Dumbbells|Agachamento búlgaro com halteres
+Smith_Single-Leg_Split_Squat|Agachamento búlgaro no Smith
+Barbell_Side_Split_Squat|Avanço lateral com barra
+Barbell_Step_Ups|Subida no banco com barra
+Dumbbell_Step_Ups|Subida no banco com halteres
+# avancolivre bw
+Bodyweight_Walking_Lunge|Passada sem peso
+Suspended_Split_Squat|Agachamento búlgaro suspenso
+Step-up_with_Knee_Raise|Subida no banco com joelho alto
+# extensora wr
+Leg_Extensions|Cadeira extensora
+Single-Leg_Leg_Extension|Cadeira extensora unilateral
+# flexora wr
+Lying_Leg_Curls|Mesa flexora
+Seated_Leg_Curl|Cadeira flexora
+Standing_Leg_Curl|Flexora em pé
+# nordica bw
+Natural_Glute_Ham_Raise|Flexão nórdica
+Floor_Glute-Ham_Raise|Glute-ham no chão
+Glute_Ham_Raise|Glute-ham no aparelho
+# terra wr
+Barbell_Deadlift|Levantamento terra
+Sumo_Deadlift|Levantamento terra sumô
+Trap_Bar_Deadlift|Levantamento terra com barra hexagonal
+Deficit_Deadlift|Levantamento terra em déficit
+Rack_Pulls|Rack pull
+Cable_Deadlifts|Levantamento terra no cabo
+Leverage_Deadlift|Levantamento terra articulado
+# stiff wr
+Romanian_Deadlift|Terra romeno
+Stiff-Legged_Barbell_Deadlift|Stiff com barra
+Stiff-Legged_Dumbbell_Deadlift|Stiff com halteres
+Smith_Machine_Stiff-Legged_Deadlift|Stiff no Smith
+Kettlebell_One-Legged_Deadlift|Stiff unilateral com kettlebell
+Good_Morning|Good morning
+Pull_Through|Pull through no cabo
+One-Arm_Kettlebell_Swings|Swing com kettlebell
+# lombar bw
+Hyperextensions_Back_Extensions|Extensão lombar no banco
+Reverse_Hyperextension|Hiperextensão reversa
+# gluteo wr
+Barbell_Hip_Thrust|Elevação pélvica com barra
+Barbell_Glute_Bridge|Ponte de glúteo com barra
+One-Legged_Cable_Kickback|Coice no cabo
+# gluteolivre bw
+Butt_Lift_Bridge|Ponte de glúteo
+Single_Leg_Glute_Bridge|Ponte de glúteo unilateral
+Glute_Kickback|Coice no chão
+# abdutora wr
+Thigh_Abductor|Cadeira abdutora
+Thigh_Adductor|Cadeira adutora
+Cable_Hip_Adduction|Adução de quadril no cabo
+# panturrilha wr
+Standing_Calf_Raises|Panturrilha em pé na máquina
+Seated_Calf_Raise|Panturrilha sentado na máquina
+Calf_Press_On_The_Leg_Press_Machine|Panturrilha no leg press
+Calf_Press|Panturrilha na máquina de pressão
+Standing_Barbell_Calf_Raise|Panturrilha em pé com barra
+Standing_Dumbbell_Calf_Raise|Panturrilha em pé com halteres
+Smith_Machine_Calf_Raise|Panturrilha no Smith
+Barbell_Seated_Calf_Raise|Panturrilha sentado com barra
+# panturrilhalivre bw
+Donkey_Calf_Raises|Panturrilha donkey
+# abdominal bw
+Crunches|Abdominal supra
+Sit-Up|Abdominal completo
+Decline_Crunch|Abdominal declinado
+Reverse_Crunch|Abdominal infra
+Cross-Body_Crunch|Abdominal cruzado
+Oblique_Crunches|Abdominal oblíquo
+Air_Bike|Abdominal bicicleta
+Tuck_Crunch|Abdominal com pernas elevadas
+Jackknife_Sit-Up|Abdominal canivete
+Alternate_Heel_Touchers|Toque nos calcanhares
+Russian_Twist|Rotação russa
+Dead_Bug|Dead bug
+Hanging_Leg_Raise|Elevação de pernas na barra
+Hanging_Pike|Elevação de pernas estendidas na barra
+Flat_Bench_Lying_Leg_Raise|Elevação de pernas no banco
+Knee_Hip_Raise_On_Parallel_Bars|Elevação de joelhos nas paralelas
+Ab_Roller|Roda abdominal
+Flutter_Kicks|Pernada alternada
+# abdominalcarga wr
+Cable_Crunch|Abdominal na polia com corda
+Ab_Crunch_Machine|Abdominal na máquina
+Cable_Reverse_Crunch|Abdominal infra no cabo
+Standing_Cable_Wood_Chop|Lenhador no cabo
+Pallof_Press|Pallof press
+Dumbbell_Side_Bend|Flexão lateral com halter
+Barbell_Ab_Rollout|Rollout com barra
+Plate_Twist|Rotação com anilha
+Kettlebell_Windmill|Moinho com kettlebell
+# prancha time
+Plank|Prancha
+Side_Bridge|Prancha lateral
+# olimpico wr
+Power_Clean|Power clean
+Hang_Clean|Hang clean
+Clean_and_Jerk|Arremesso
+Clean_and_Press|Clean and press
+Power_Snatch|Power snatch
+Snatch|Arranco
+Kettlebell_Turkish_Get-Up_Squat_style|Levantamento turco
+One-Arm_Kettlebell_Snatch|Snatch com kettlebell
+# funcional bw
+Burpees|Burpee
+Jumping_Jacks|Polichinelo
+High_Knees|Corrida com joelhos altos
+# cardiotempo time
+Battling_Ropes|Corda naval
+Rope_Jumping|Pular corda
+Shadow_Boxing|Sombra de boxe
+Stairmaster|Escada
+# cardio dist
+Walking_Treadmill|Caminhada na esteira
+Jogging_Treadmill|Trote na esteira
+Running_Treadmill|Corrida na esteira
+Walking_Outdoor|Caminhada ao ar livre
+Running_Outdoor|Corrida ao ar livre
+Hill_Sprints|Tiros na subida
+Bicycling_Stationary|Bicicleta ergométrica
+Recumbent_Bike|Bicicleta horizontal
+Fan_Bike|Air bike
+Bicycling|Bicicleta ao ar livre
+Elliptical_Trainer|Elíptico
+Rowing_Stationary|Remo ergométrico
+Swimming_Freestyle|Natação crawl
+Rucking|Caminhada com mochila
