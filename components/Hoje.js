@@ -9,6 +9,7 @@ import { toWorkout } from '../lib/trainer';
 import { begin, fromRoutine } from './Live';
 import { nextDay } from './Treinos';
 import { WCard } from './Historico';
+import { user } from '../lib/user';
 import Ajustes from './Ajustes';
 import { fw } from '../lib/calc';
 
@@ -20,7 +21,7 @@ export default function Hoje({ ir }) {
   const sum = semana.reduce((a, w) => { const t = totals(w); return [a[0] + t.dur, a[1] + t.vol, a[2] + t.sets]; }, [0, 0, 0]);
   return <div className="tab">
     <div className="row sp"><span className="mono sm mut">{now.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')} {now.toLocaleDateString('pt-BR').replace(/\//g, '.')}</span><span className="row" style={{ gap: 0 }}>{status.pending > 0 && <CloudOff size={18} className="mut" aria-label="Esperando internet" />}<button className="ib" aria-label="Ajustes" style={{ margin: '-10px -10px -10px 0' }} onClick={() => push(Ajustes)}><Settings size={21} strokeWidth={1.5} /></button></span></div>
-    <h1>{feito ? 'Treino feito' : (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', Pedro'}</h1>
+    <h1>{feito ? 'Treino feito' : (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + (user().n ? ', ' + user().n : '')}</h1>
     <div className="wk">{['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((d, i) => { const t = new Date(wk); t.setDate(t.getDate() + i); const k = iso(t); return <span key={d}>{d}<i className={(days.has(k) ? 'on ' : '') + (k === iso() ? 'now' : '')}>{t.getDate()}</i></span>; })}</div>
     <div className="row sp sm"><span><span className="mono g">{semana.length}</span> de <span className="mono">{goal}</span> treinos na semana</span><span className="mut">{s ? <><span className="mono">{s}</span> {s > 1 ? 'semanas seguidas' : 'semana'}</> : 'Comece sua sequência'}</span></div>
     {n && n.day.list.length > 0 && <div className="card"><div className="row sp"><h2>{n.day.name}</h2><span className="sm mut">Treinador</span></div><div>{n.day.list.slice(0, 4).map((i) => { const t = target(n.p, i); return <div className="row sp sm" key={i.key} style={{ minHeight: 30 }}><span className="el f1">{i.x.n}</span><span className="mono mut">{t.kg ? fw(t.kg) : `${i.n} séries`}</span></div>; })}{n.day.list.length > 4 && <span className="sm mut">e mais {n.day.list.length - 4}</span>}</div><button className="btn p" onClick={() => begin(toWorkout(n.p, n.day, n.i))}><Play size={17} />Começar</button></div>}

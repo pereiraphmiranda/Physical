@@ -86,7 +86,7 @@ function Save() {
     <SaveForm v={v} set={setV} />
     <div className="row wrap">{files.map((f, i) => <button key={i} aria-label="Remover foto" onClick={() => setFiles(files.filter((_, k) => k !== i))}><img alt="" src={URL.createObjectURL(f)} style={{ width: 76, height: 76, objectFit: 'cover', borderRadius: 10 }} /></button>)}
       {files.length < 3 && <label className="btn s" style={{ width: 'auto' }}><Camera size={18} strokeWidth={1.6} />Foto<input type="file" accept="image/*" hidden multiple onChange={(e) => setFiles([...files, ...e.target.files].slice(0, 3))} /></label>}</div>
-    {r && <label className="row sm"><input type="checkbox" checked={upd} onChange={(e) => setUpd(e.target.checked)} style={{ width: 22, height: 22, accentColor: '#58C98D' }} />Atualizar a rotina com as cargas e séries de hoje</label>}
+    {r && <label className="row sm"><input type="checkbox" checked={upd} onChange={(e) => setUpd(e.target.checked)} style={{ width: 22, height: 22, accentColor: 'var(--g)' }} />Atualizar a rotina com as cargas e séries de hoje</label>}
     <button className="btn p" disabled={busy} onClick={save}>{busy ? 'Salvando' : 'Salvar treino'}</button></div>;
 }
 export function Done({ w, tips }) {

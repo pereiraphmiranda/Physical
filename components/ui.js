@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Dumbbell, HeartPulse } from 'lucide-react';
 import CORPO from '../data/corpo.json';
+import CORPO_F from '../data/corpo-f.json';
+import { fem } from '../lib/user';
 import { back, sheet } from '../lib/nav';
 import { img, fdate, nf } from '../lib/calc';
 
@@ -42,8 +44,12 @@ export function Body({ data = {}, h = 230 }) { // corpo em linhas que acende os 
   const top = Math.max(1, ...Object.values(data));
   const fig = (ps, x) => <g transform={`translate(${x} 0)`}>{ps.map(([m, pts], i) => {
     const v = Math.max(0, ...(PART[m] || []).map((k, j) => (data[k] || 0) * (m === 'BACK_DELTOIDS' && j ? 0.4 : 1))), a = v ? 0.22 + 0.68 * (v / top) : 0;
-    return pts.map((p, j) => <polygon key={i + '-' + j} points={p} className={v ? 'on' : ''} style={v ? { fill: `rgba(88,201,141,${a})`, stroke: '#58C98D', animationDelay: i * 45 + 'ms' } : null} />);
+    return pts.map((p, j) => <polygon key={i + '-' + j} points={p} className={v ? 'on' : ''} style={v ? { fill: `rgb(var(--gc) / ${a})`, stroke: 'var(--g)', animationDelay: i * 45 + 'ms' } : null} />);
   })}</g>;
+  if (fem()) return <svg className="body" viewBox="-10 -14 1490 1470" height={h} width="100%" role="img" aria-label="Músculos treinados, frente e costas">{[...CORPO_F.f, ...CORPO_F.b].map(([ks, ds], i) => {
+    const v = Math.max(0, ...ks.map((k, j) => (data[k] || 0) * (ks[0] === 'dpost' && j ? 0.4 : 1)));
+    return ds.map((d, j) => <path key={i + '-' + j} d={d} className={v ? 'on' : ''} style={v ? { fill: `rgb(var(--gc) / ${0.22 + 0.68 * (v / top)})`, stroke: 'var(--g)', animationDelay: (i % 18) * 45 + 'ms' } : null} />);
+  })}</svg>;
   return <svg className="body" viewBox="0 0 220 204" height={h} width="100%" role="img" aria-label="Músculos treinados, frente e costas">{fig(CORPO.f, 0)}{fig(CORPO.b, 120)}</svg>;
 }
 export function Chart({ pts, f = (v) => nf(v), bars, h = 150 }) { // pts: [tempo, valor]
@@ -57,8 +63,8 @@ export function Chart({ pts, f = (v) => nf(v), bars, h = 150 }) { // pts: [tempo
   return <div><div className="row sp" style={{ marginBottom: 6 }}><span className="mono" style={{ fontSize: 20 }}>{f(pts[i][1])}</span><span className="mut sm mono">{pts[i][2] || fdate(pts[i][0], { day: '2-digit', month: 'short', year: '2-digit' })}</span></div>
     <svg ref={ref} viewBox={`0 0 ${w} ${h}`} width="100%" onPointerDown={pick} onPointerMove={(e) => e.buttons && pick(e)} style={{ touchAction: 'pan-y', display: 'block' }} role="img" aria-label="Gráfico">
       {[0, 0.5, 1].map((t) => <line key={t} x1="0" x2={w} y1={12 + t * (h - 18)} y2={12 + t * (h - 18)} stroke="#29292D" />)}
-      {bars ? pts.map((p, k) => <rect key={k} x={X(k) - Math.min(13, (w / pts.length) * 0.36)} width={Math.min(26, (w / pts.length) * 0.72)} y={Math.min(Y(p[1]), h - 8)} height={Math.max(2, h - 6 - Y(p[1]))} rx="3" fill={k === i ? '#58C98D' : '#2f6b4c'} />)
-        : <><path d={`${d}L${X(pts.length - 1)} ${h}L${X(0)} ${h}Z`} fill="#58C98D14" /><path d={d} fill="none" stroke="#58C98D" strokeWidth="2" strokeLinejoin="round" />{pts.length < 40 && pts.map((p, k) => <circle key={k} cx={X(k)} cy={Y(p[1])} r="2.4" fill="#101010" stroke="#58C98D" strokeWidth="1.4" />)}<circle cx={X(i)} cy={Y(pts[i][1])} r="5" fill="#58C98D" /></>}
+      {bars ? pts.map((p, k) => <rect key={k} x={X(k) - Math.min(13, (w / pts.length) * 0.36)} width={Math.min(26, (w / pts.length) * 0.72)} y={Math.min(Y(p[1]), h - 8)} height={Math.max(2, h - 6 - Y(p[1]))} rx="3" style={{ fill: k === i ? 'var(--g)' : 'var(--g2)' }} />)
+        : <><path d={`${d}L${X(pts.length - 1)} ${h}L${X(0)} ${h}Z`} style={{ fill: 'rgb(var(--gc) / .08)' }} /><path d={d} fill="none" style={{ stroke: 'var(--g)' }} strokeWidth="2" strokeLinejoin="round" />{pts.length < 40 && pts.map((p, k) => <circle key={k} cx={X(k)} cy={Y(p[1])} r="2.4" fill="#101010" style={{ stroke: 'var(--g)' }} strokeWidth="1.4" />)}<circle cx={X(i)} cy={Y(pts[i][1])} r="5" style={{ fill: 'var(--g)' }} /></>}
     </svg>
     <div className="row sp xs mut mono"><span>{pts[0][2] || fdate(pts[0][0])}</span>{pts.length > 1 && <span>{pts.at(-1)[2] || fdate(pts.at(-1)[0])}</span>}</div></div>;
 }
