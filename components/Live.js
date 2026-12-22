@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Settings, Trophy, Camera, X } from 'lucide-react';
 import { ex, clock, totals, fvol, iso, records, fpr, PRN, workouts, streak, fw } from '../lib/calc';
-import { active, setActive, edit, useStore, cfg, newId, put, get, addPhoto } from '../lib/store';
+import { active, setActive, edit, useStore, cfg, setCfg, newId, put, get, addPhoto } from '../lib/store';
 import { back, push, home, toast } from '../lib/nav';
 import { useRest, addRest, stopRest, unlock, beep, buzz } from '../lib/rest';
 import { finish } from '../lib/trainer';
@@ -10,6 +10,9 @@ import { ask, Body, Stats, useTick } from './ui';
 import { muscles } from '../lib/calc';
 import Editor from './Editor';
 import Ajustes from './Ajustes';
+import { publish, flame } from '../lib/duo';
+import { other } from '../lib/user';
+import { Fogo } from './Dupla';
 
 export function begin(w) {
   const go = () => { unlock(); setActive({ start: Date.now(), note: '', ex: [], ...structuredClone(w) }); push(Live); };
@@ -65,7 +68,7 @@ export function SaveForm({ v, set }) {
 }
 function Save() {
   const w = useRef(active()).current, [v, setV] = useState({ n: w?.n || 'Treino', start: w?.start || Date.now(), min: String(Math.max(1, Math.round((Date.now() - (w?.start || Date.now())) / 60000))), note: w?.note || '' }), [files, setFiles] = useState([]), [busy, setBusy] = useState(false);
-  const r = w?.rid && get('routine', w.rid), [upd, setUpd] = useState(false);
+  const r = w?.rid && get('routine', w.rid), [upd, setUpd] = useState(false), [pub, setPub] = useState(cfg().share !== false);
   if (!w) return null;
   const save = async () => {
     setBusy(true);
@@ -77,9 +80,11 @@ function Save() {
       for (const f of files) photos.push((await addPhoto(f, { wid: id, day: n.day })).id);
       n.photos = photos;
       await put('workout', n);
+      if (pub) await publish(n);
+      if (pub !== (cfg().share !== false)) await setCfg({ share: pub });
       if (upd && r) await put('routine', { ...r, ex: w.ex.map((e) => { const o = r.ex.find((k) => k.id === e.id); return { id: e.id, note: o?.note, rest: e.rest, ss: e.ss, sets: e.sets.map((s, i) => ({ k: s.k, kg: s.kg, sec: o?.sets[i]?.sec ?? s.tr?.sec, rmin: s.tr?.lo, rmax: s.tr?.hi })) }; }) });
       const tips = finish(w);
-      stopRest(); home(() => { setActive(null); push(Done, { w: n, tips }); });
+      stopRest(); home(() => { setActive(null); push(Done, { w: n, tips, pub }); });
     } catch (e) { console.error(e); setBusy(false); toast('Não salvou. Tente de novo.'); }
   };
   return <div className="in"><header className="bar"><button className="ib" aria-label="Voltar ao treino" onClick={() => back()}><X size={22} /></button><div className="t">Salvar treino</div></header>
@@ -87,14 +92,16 @@ function Save() {
     <div className="row wrap">{files.map((f, i) => <button key={i} aria-label="Remover foto" onClick={() => setFiles(files.filter((_, k) => k !== i))}><img alt="" src={URL.createObjectURL(f)} style={{ width: 76, height: 76, objectFit: 'cover', borderRadius: 10 }} /></button>)}
       {files.length < 3 && <label className="btn s" style={{ width: 'auto' }}><Camera size={18} strokeWidth={1.6} />Foto<input type="file" accept="image/*" hidden multiple onChange={(e) => setFiles([...files, ...e.target.files].slice(0, 3))} /></label>}</div>
     {r && <label className="row sm"><input type="checkbox" checked={upd} onChange={(e) => setUpd(e.target.checked)} style={{ width: 22, height: 22, accentColor: 'var(--g)' }} />Atualizar a rotina com as cargas e séries de hoje</label>}
+    <label className="row sm" style={{ alignItems: 'flex-start' }}><input type="checkbox" checked={pub} onChange={(e) => setPub(e.target.checked)} style={{ width: 22, height: 22, flex: 'none', accentColor: 'var(--g)' }} /><span>Publicar na Dupla<span className="mut" style={{ display: 'block' }}>{other().n} vai ver o treino, as fotos e o que você escreveu em "Como foi?"</span></span></label>
     <button className="btn p" disabled={busy} onClick={save}>{busy ? 'Salvando' : 'Salvar treino'}</button></div>;
 }
-export function Done({ w, tips }) {
-  const t = totals(w), n = workouts().length, s = streak();
+export function Done({ w, tips, pub }) {
+  const t = totals(w), n = workouts().length, s = streak(), f = flame();
   return <div className="in" style={{ paddingTop: 'calc(48px + var(--st))' }}>
     <p className="mono g sm">Treino nº {n}</p><h1>Treino concluído</h1><p className="mut">{w.n}</p>
     <Body data={muscles([w])} h={250} />
     <div className="card"><Stats items={[['Duração', clock(w.dur)], ['Volume', fvol(t.vol)], ['Séries', t.sets], ['Semanas seguidas', s]]} /></div>
+    {pub && <div className="card row" style={{ flexDirection: 'row' }}><Fogo n={f.n} on={f.now} size={52} /><span className="f1 col" style={{ gap: 0 }}><span>{f.now ? 'Foguinho aceso' : 'Publicado na Dupla'}</span><span className="sm mut">Nesta semana: você {f.me.size}/{f.goal}, {other().n} {f.you.size}/{f.goal}</span></span></div>}
     {!!w.prs.length && <div className="card"><h2>Recordes</h2>{w.prs.map((p, i) => <div className="row sp" key={i}><span className="row f1"><Trophy size={18} className="g" strokeWidth={1.6} style={{ flex: 'none' }} /><span className="col"><span>{ex(p.ex).n}</span><span className="xs mut">{PRN[p.t]}</span></span></span><span className="mono">{fpr(p.t, p.v)}</span></div>)}</div>}
     {!!tips.length && <div className="card"><h2>Próxima vez</h2>{tips.map(([a, b], i) => <div className="row sp" key={i}><span className="f1">{a}</span><span className={'mono sm ' + (b.down ? 'mut' : 'g')}>{b.kg ? fw(b.kg) : b}</span></div>)}</div>}
     <button className="btn p" onClick={() => back()}>Pronto</button></div>;

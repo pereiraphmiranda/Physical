@@ -40,13 +40,13 @@ function Menu({ title, items }) {
 export const menu = (title, items) => sheet(Menu, { title, items });
 
 const PART = { CHEST: ['pei'], OBLIQUES: ['abd'], ABS: ['abd'], BICEPS: ['bi'], TRICEPS: ['tri'], FRONT_DELTOIDS: ['omb'], ABDUCTORS: ['adut'], ABDUCTOR: ['adut'], QUADRICEPS: ['quad'], CALVES: ['pant'], FOREARM: ['anteb'], TRAPEZIUS: ['trap'], BACK_DELTOIDS: ['dpost', 'omb'], UPPER_BACK: ['dors', 'costas'], LOWER_BACK: ['lomb'], GLUTEAL: ['glut', 'abdut'], HAMSTRING: ['post'], LEFT_SOLEUS: ['pant'], RIGHT_SOLEUS: ['pant'] };
-export function Body({ data = {}, h = 230 }) { // corpo em linhas que acende os músculos treinados
+export function Body({ data = {}, h = 230, f = fem() }) { // corpo em linhas que acende os músculos treinados
   const top = Math.max(1, ...Object.values(data));
   const fig = (ps, x) => <g transform={`translate(${x} 0)`}>{ps.map(([m, pts], i) => {
     const v = Math.max(0, ...(PART[m] || []).map((k, j) => (data[k] || 0) * (m === 'BACK_DELTOIDS' && j ? 0.4 : 1))), a = v ? 0.22 + 0.68 * (v / top) : 0;
     return pts.map((p, j) => <polygon key={i + '-' + j} points={p} className={v ? 'on' : ''} style={v ? { fill: `rgb(var(--gc) / ${a})`, stroke: 'var(--g)', animationDelay: i * 45 + 'ms' } : null} />);
   })}</g>;
-  if (fem()) return <svg className="body" viewBox="-10 -14 1490 1470" height={h} width="100%" role="img" aria-label="Músculos treinados, frente e costas">{[...CORPO_F.f, ...CORPO_F.b].map(([ks, ds], i) => {
+  if (f) return <svg className="body" viewBox="-10 -14 1490 1470" height={h} width="100%" role="img" aria-label="Músculos treinados, frente e costas">{[...CORPO_F.f, ...CORPO_F.b].map(([ks, ds], i) => {
     const v = Math.max(0, ...ks.map((k, j) => (data[k] || 0) * (ks[0] === 'dpost' && j ? 0.4 : 1)));
     return ds.map((d, j) => <path key={i + '-' + j} d={d} className={v ? 'on' : ''} style={v ? { fill: `rgb(var(--gc) / ${0.22 + 0.68 * (v / top)})`, stroke: 'var(--g)', animationDelay: (i % 18) * 45 + 'ms' } : null} />);
   })}</svg>;

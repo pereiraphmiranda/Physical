@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { House, Dumbbell, Library, ChartNoAxesColumn } from 'lucide-react';
+import { House, Dumbbell, Library, Flame, ChartNoAxesColumn } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { paint, remember } from '../lib/user';
 import { open, active, useStore } from '../lib/store';
@@ -11,9 +11,11 @@ import Hoje from '../components/Hoje';
 import Treinos from '../components/Treinos';
 import Exercicios from '../components/Exercicios';
 import Progresso from '../components/Progresso';
+import Dupla from '../components/Dupla';
+import { news } from '../lib/duo';
 import Live from '../components/Live';
 
-const TABS = [['hoje', House, 'Hoje', Hoje], ['treinos', Dumbbell, 'Treinos', Treinos], ['exercicios', Library, 'Exercícios', Exercicios], ['progresso', ChartNoAxesColumn, 'Progresso', Progresso]];
+const TABS = [['hoje', House, 'Hoje', Hoje], ['treinos', Dumbbell, 'Treinos', Treinos], ['dupla', Flame, 'Dupla', Dupla], ['exercicios', Library, 'Exercícios', Exercicios], ['progresso', ChartNoAxesColumn, 'Progresso', Progresso]];
 export default function App() {
   const [st, setSt] = useState('load');
   useEffect(() => {
@@ -38,7 +40,7 @@ function Shell() {
   useEffect(() => { document.body.style.overflow = stack.length ? 'hidden' : ''; }, [stack.length]);
   return <div className="app"><main inert={stack.length > 0}><T key={tab} ir={go} /></main>
     {w && !live && <Mini w={w} />}
-    <nav className="nav" aria-label="Principal"><div>{TABS.map(([k, I, n]) => <button key={k} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}><I size={22} strokeWidth={1.5} />{n}</button>)}</div></nav>
+    <nav className="nav" aria-label="Principal"><div>{TABS.map(([k, I, n]) => <button key={k} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}><I size={22} strokeWidth={1.5} />{n}{k === 'dupla' && tab !== k && news() > 0 && <em aria-label="Novidade" />}</button>)}</div></nav>
     {stack.map((s, i) => { const top = i === stack.length - 1; return s.sheet ? <div key={s.id} className="scrim" style={{ zIndex: 30 + i }} inert={!top} onClick={(e) => e.target === e.currentTarget && back()}><div className="sheet" role="dialog" aria-modal="true"><s.C {...s.props} /></div></div> : <div key={s.id} className="page" style={{ zIndex: 30 + i }} inert={!top}><s.C {...s.props} /></div>; })}
     {msg && <div className="toast" role="status">{msg}</div>}</div>;
 }
