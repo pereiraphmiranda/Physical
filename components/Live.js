@@ -14,6 +14,7 @@ import { publish, flame } from '../lib/duo';
 import { other } from '../lib/user';
 import { Fogo } from './Dupla';
 
+const ult = (w) => (w?.last && Date.now() - w.last > 15 * 60000 ? w.last + 60000 : Date.now()); // parou de mexer há muito tempo: usa a última série
 export function begin(w) {
   const go = () => { unlock(); setActive({ start: Date.now(), note: '', ex: [], ...structuredClone(w) }); push(Live); };
   active() ? ask({ title: 'Já existe um treino aberto', text: 'Começar outro apaga o que está em andamento.', yes: 'Começar outro', danger: true, onYes: go }) : go();
@@ -67,25 +68,27 @@ export function SaveForm({ v, set }) {
     <label className="lb">Como foi?<textarea className="field" value={v.note} onChange={(e) => set({ ...v, note: e.target.value })} placeholder="Opcional" /></label></>;
 }
 function Save() {
-  const w = useRef(active()).current, [v, setV] = useState({ n: w?.n || 'Treino', start: w?.start || Date.now(), min: String(Math.max(1, Math.round((Date.now() - (w?.start || Date.now())) / 60000))), note: w?.note || '' }), [files, setFiles] = useState([]), [busy, setBusy] = useState(false);
+  const w = useRef(active()).current, [v, setV] = useState({ n: w?.n || 'Treino', start: w?.start || Date.now(), min: String(Math.max(1, Math.round((ult(w) - (w?.start || Date.now())) / 60000))), note: w?.note || '' }), [files, setFiles] = useState([]), [busy, setBusy] = useState(false);
   const r = w?.rid && get('routine', w.rid), [upd, setUpd] = useState(false), [pub, setPub] = useState(cfg().share !== false);
   if (!w) return null;
   const save = async () => {
     setBusy(true);
     try {
-      const id = newId(), exs = w.ex.map((e) => ({ id: e.id, note: e.note || undefined, rest: e.rest, ss: e.ss || undefined, sets: e.sets.filter((s) => s.done).map(({ k, kg, reps, sec, km, rpe }) => ({ k, kg, reps, sec, km, rpe, done: true })) })).filter((e) => e.sets.length);
+      const id = w.sid || newId(); if (!w.sid) { w.sid = id; setActive({ ...w }); } // repetir a tentativa nunca duplica
+      const exs = w.ex.map((e) => ({ id: e.id, note: e.note || undefined, rest: e.rest, ss: e.ss || undefined, sets: e.sets.filter((s) => s.done).map(({ k, kg, reps, sec, km, rpe }) => ({ k, kg, reps, sec, km, rpe, done: true })) })).filter((e) => e.sets.length);
       const n = { id, n: v.n.trim() || 'Treino', start: v.start, day: iso(v.start), dur: (+v.min || 1) * 60, note: v.note, rid: w.rid, tr: w.trainer ? w.trainer.day : undefined, ex: exs, musc: exs.some((e) => ex(e.id).m !== 'cardio') };
       n.prs = prsOf(n, workouts());
-      const photos = [];
-      for (const f of files) photos.push((await addPhoto(f, { wid: id, day: n.day })).id);
+      const photos = []; let ruim = 0;
+      for (const f of files) try { photos.push((await addPhoto(f, { wid: id, day: n.day })).id); } catch (e) { ruim++; console.error(e); }
       n.photos = photos;
       await put('workout', n);
+      if (ruim) toast('Treino salvo, mas uma foto não abriu');
       if (pub) await publish(n);
       if (pub !== (cfg().share !== false)) await setCfg({ share: pub });
       if (upd && r) await put('routine', { ...r, ex: w.ex.map((e) => { const o = r.ex.find((k) => k.id === e.id); return { id: e.id, note: o?.note, rest: e.rest, ss: e.ss, sets: e.sets.map((s, i) => ({ k: s.k, kg: s.kg, sec: o?.sets[i]?.sec ?? s.tr?.sec, rmin: s.tr?.lo, rmax: s.tr?.hi })) }; }) });
       const tips = finish(w);
       stopRest(); home(() => { setActive(null); push(Done, { w: n, tips, pub }); });
-    } catch (e) { console.error(e); setBusy(false); toast('Não salvou. Tente de novo.'); }
+    } catch (e) { console.error(e); setBusy(false); toast(`Não salvou (${e?.name || 'erro'}: ${String(e?.message || '').slice(0, 60)})`); }
   };
   return <div className="in"><header className="bar"><button className="ib" aria-label="Voltar ao treino" onClick={() => back()}><X size={22} /></button><div className="t">Salvar treino</div></header>
     <SaveForm v={v} set={setV} />
