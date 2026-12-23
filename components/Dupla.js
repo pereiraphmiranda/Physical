@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Flame, MessageCircle, MoreVertical, Camera, Trash2, Pencil, Trophy, Send, X, Target, ChevronDown, CalendarRange, Dumbbell } from 'lucide-react';
-import { useStore, all, get, put, del, newId, sync, addPhoto, myId } from '../lib/store';
+import { useStore, all, get, put, del, newId, sync, addPhoto, prepPhoto, myId } from '../lib/store';
 import { iso, weekStart, fdur, nf, fromIso, workouts, totals, fvol, fdate } from '../lib/calc';
 import { user, other } from '../lib/user';
 import { flame, posts, mine, who, setGoal, publish, unpublish, weekPost, seen, weekDays, left } from '../lib/duo';
@@ -43,10 +43,11 @@ const quando = (p) => { const h = iso(), y = new Date(); y.setDate(y.getDate() -
 function Post({ p }) {
   const u = who(p), [open, setOpen] = useState(false), rs = all('react').filter((r) => r.post === p.id), eu = rs.find(mine), cs = all('comment').filter((c) => c.post === p.id);
   const like = () => (eu ? del('react', eu.id) : put('react', { id: `${p.id}_${myId()}`, post: p.id, at: Date.now() }));
-  const opts = () => menu('Publicação', [[Pencil, 'Editar legenda', () => sheet(Legenda, { p })], [Trash2, 'Apagar publicação', () => ask({ title: 'Apagar publicação?', text: p.type === 'semana' ? '' : 'Este dia deixa de contar para o foguinho. O treino continua no seu histórico.', yes: 'Apagar', danger: true, onYes: () => unpublish(p) }), true]]);
+  const opts = () => menu('Publicação', [p.type !== 'semana' && (p.photos?.length || 0) < 3 && [Camera, 'Adicionar fotos', () => sheet(MaisFotos, { p })], [Pencil, 'Editar legenda', () => sheet(Legenda, { p })], [Trash2, 'Apagar publicação', () => ask({ title: 'Apagar publicação?', text: p.type === 'semana' ? '' : 'Este dia deixa de contar para o foguinho. O treino continua no seu histórico.', yes: 'Apagar', danger: true, onYes: () => unpublish(p) }), true]]);
   const st = [p.dur && ['Duração', fdur(p.dur)], p.qt && ['Treinos', p.qt], p.vol > 0 && ['Volume', nf(p.vol, 0) + ' ' + p.un], p.sets > 0 && ['Séries', p.sets]].filter(Boolean);
   return <article className="card"><div className="row" data-t={u.t}><Av u={u} /><span className="col f1" style={{ gap: 0 }}><span style={{ fontWeight: 500 }}>{u.n}</span><span className="sm mut">{quando(p)}</span></span>{mine(p) && <button className="ib" aria-label="Opções da publicação" onClick={opts}><MoreVertical size={19} /></button>}</div>
     <div className="col"><h2>{p.n}</h2>{p.cap && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{p.cap}</p>}</div>
+    {mine(p) && p.type === 'treino' && !p.photos?.length && <button className="btn s" onClick={() => sheet(MaisFotos, { p })}><Camera size={17} strokeWidth={1.6} />Adicionar foto</button>}
     {p.photos?.length > 0 && <div className={'pics n' + p.photos.length}>{p.photos.map((id) => <button key={id} aria-label="Ampliar foto" onClick={() => push(Foto, { id, by: p.by })}><Photo id={id} by={p.by} /></button>)}</div>}
     {st.length > 0 && <Stats items={st} />}
     {p.prs > 0 && <p className="row sm" data-t={u.t}><Trophy size={16} className="g" strokeWidth={1.6} />{p.prs} {p.prs > 1 ? 'recordes' : 'recorde'}</p>}
@@ -66,15 +67,37 @@ function Comentarios({ p }) {
 }
 function Legenda({ p }) { const [t, setT] = useState(p.cap || ''); return <><h2>Legenda</h2><textarea className="field" aria-label="Legenda" autoFocus value={t} onChange={(e) => setT(e.target.value)} /><button className="btn p" onClick={() => { put('post', { ...p, cap: t.trim() }); back(); }}>Salvar</button></>; }
 function Meta({ f }) {
-  return <><h2>Meta da dupla</h2><p className="mut">Quantos dias cada um precisa publicar por semana para manter o foguinho. Dias de descanso não apagam a chama. A semana vai de segunda a domingo.</p><Chips wrap v={f.next} on={(g) => { const later = setGoal(g); back(); toast(later ? 'Vale a partir de segunda' : 'Meta salva'); }} opts={[1, 2, 3, 4, 5, 6].map((n) => [n, n + (n > 1 ? ' dias' : ' dia')])} />{f.next !== f.goal && <p className="sm b">Nesta semana a meta ainda é {f.goal}. A nova começa na segunda.</p>}</>;
+  return <><h2>Meta da dupla</h2><p className="mut">Quantos dias cada um precisa publicar por semana para manter o foguinho. Dias de descanso não apagam a chama. A semana vai de segunda a domingo. Depois da primeira semana, a mudança só vale na segunda seguinte.</p><Chips wrap v={f.next} on={(g) => { const later = setGoal(g); back(); toast(later ? 'Vale a partir de segunda' : 'Meta salva'); }} opts={[1, 2, 3, 4, 5, 6].map((n) => [n, n + (n > 1 ? ' dias' : ' dia')])} />{f.next !== f.goal && <p className="sm b">Nesta semana a meta ainda é {f.goal}. A nova começa na segunda.</p>}</>;
 }
-function Fotos({ files, set }) { return <div className="row wrap">{files.map((f, i) => <button key={i} aria-label="Remover foto" onClick={() => set(files.filter((_, k) => k !== i))}><img alt="" src={URL.createObjectURL(f)} style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 10 }} /></button>)}{files.length < 3 && <label className="btn s" style={{ width: 'auto' }}><Camera size={18} strokeWidth={1.6} />Foto<input type="file" accept="image/*" hidden multiple onChange={(e) => set([...files, ...e.target.files].slice(0, 3))} /></label>}</div>; }
+const Mini = ({ b, i, on }) => { const [u] = useState(() => URL.createObjectURL(b)); return <button aria-label={'Remover foto ' + (i + 1)} onClick={on}><img alt="" src={u} style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 10 }} /></button>; };
+export function Fotos({ files, set, max = 3 }) { // prepara a foto assim que é escolhida e avisa na hora se não der
+  const [busy, setBusy] = useState(false), [err, setErr] = useState('');
+  const pick = async (e) => {
+    const l = [...e.target.files], el = e.target; setBusy(true); setErr('');
+    for (const f of l.slice(0, max - files.length)) {
+      try { const b = await prepPhoto(f); set((a) => [...a, b].slice(0, max)); }
+      catch (x) { console.error(x); setErr(`Esta foto não abriu (${f.type || 'tipo desconhecido'}, ${(f.size / 1e6).toFixed(1)} MB, ${x?.name}: ${x?.message}). Tente outra ou um print dela.`); }
+    }
+    el.value = ''; setBusy(false);
+  };
+  return <div className="gap"><div className="row wrap">{files.map((b, i) => <Mini key={b.size + '-' + i} b={b} i={i} on={() => set((a) => a.filter((_, k) => k !== i))} />)}{files.length < max && <label className="btn s" style={{ width: 'auto', opacity: busy ? 0.6 : 1 }}><Camera size={18} strokeWidth={1.6} />{busy ? 'Abrindo' : 'Foto'}<input type="file" accept="image/*" hidden multiple disabled={busy} onChange={pick} /></label>}</div>{err && <p className="r sm" role="alert">{err}</p>}</div>;
+}
+function MaisFotos({ p }) {
+  const [files, setFiles] = useState([]), [busy, setBusy] = useState(false);
+  const go = async () => {
+    setBusy(true); const ph = [];
+    for (const f of files) ph.push((await addPhoto(f, { wid: p.wid || 'checkin', day: p.day })).id);
+    const w = p.wid && get('workout', p.wid); if (w) await put('workout', { ...w, photos: [...(w.photos || []), ...ph] });
+    await put('post', { ...get('post', p.id), photos: [...(p.photos || []), ...ph] }); back(); toast('Foto adicionada');
+  };
+  return <><h2>Adicionar fotos</h2><p className="mut">{p.n}</p><Fotos files={files} set={setFiles} max={3 - (p.photos?.length || 0)} /><button className="btn p" disabled={!files.length || busy} onClick={go}>{busy ? 'Publicando' : 'Publicar foto'}</button></>;
+}
 function Novo() { // escolher um treino recente, fazer check-in ou publicar a semana
   useStore();
   const l = workouts().filter((w) => w.start > Date.now() - 7 * 864e5 && !get('post', 'p_' + w.id)), sem = workouts().filter((w) => w.start >= weekStart());
   return <Page title="Publicar"><div className="card" style={{ padding: '4px 16px' }}><button className="li" onClick={() => push(Escrever, { tipo: 'checkin' })}><Camera size={20} strokeWidth={1.5} className="g" /><span className="f1 col"><span>Check-in com foto</span><span className="sm mut">Para treino feito fora do app. Conta para o foguinho.</span></span></button>
     {sem.length > 0 && <button className="li" onClick={() => push(Escrever, { tipo: 'semana' })}><CalendarRange size={20} strokeWidth={1.5} className="g" /><span className="f1 col"><span>Resumo da minha semana</span><span className="sm mut">{sem.length} {sem.length > 1 ? 'treinos' : 'treino'} até agora</span></span></button>}</div>
-    <h2>Treinos dos últimos 7 dias</h2>{l.length ? <div className="card" style={{ padding: '4px 16px' }}>{l.map((w) => { const t = totals(w); return <button className="li" key={w.id} onClick={() => push(Escrever, { tipo: 'treino', w })}><Dumbbell size={20} strokeWidth={1.5} className="mut" /><span className="f1 col"><span>{w.n}</span><span className="sm mut mono">{fdate(w.start)}, {fdur(t.dur)}, {fvol(t.vol)}</span></span></button>; })}</div> : <p className="mut">Nenhum treino esperando publicação.</p>}</Page>;
+    <h2>Treinos dos últimos 7 dias</h2>{l.length ? <div className="card" style={{ padding: '4px 16px' }}>{l.map((w) => { const t = totals(w); return <button className="li" key={w.id} onClick={() => push(Escrever, { tipo: 'treino', w })}><Dumbbell size={20} strokeWidth={1.5} className="mut" /><span className="f1 col"><span>{w.n}</span><span className="sm mut mono">{fdate(w.start)}, {fdur(t.dur)}, {fvol(t.vol)}</span></span></button>; })}</div> : <p className="mut">Nenhum treino esperando publicação.</p>}<p className="sm mut">Os treinos já publicados não aparecem nesta lista. Para pôr foto em um deles, toque nos três pontos da publicação.</p></Page>;
 }
 function Escrever({ tipo, w }) {
   const [n, setN] = useState(''), [cap, setCap] = useState(w?.note || ''), [files, setFiles] = useState([]), [min, setMin] = useState(''), [day, setDay] = useState(iso()), [busy, setBusy] = useState(false);
@@ -89,7 +112,7 @@ function Escrever({ tipo, w }) {
         else await put('post', { id: 'c_' + newId(), type: 'checkin', n: n.trim() || 'Treino', day, cap: cap.trim(), dur: (+min || 0) * 60, photos: ph, ex: [], at: Date.now() });
       }
       fim();
-    } catch (e) { console.error(e); setBusy(false); toast('Não publicou. Tente de novo.'); }
+    } catch (e) { console.error(e); setBusy(false); toast(`Não publicou (${e?.name}: ${String(e?.message || '').slice(0, 60)})`); }
   };
   return <Page title={{ treino: w?.n, checkin: 'Check-in', semana: 'Resumo da semana' }[tipo]}>
     {tipo === 'checkin' && <><label className="lb">O que você treinou?<span className="field"><input value={n} onChange={(e) => setN(e.target.value)} placeholder="Ex.: corrida na praia" /></span></label><div className="row"><label className="lb f1">Dia<span className="field"><input type="date" min={iso(weekStart())} max={iso()} value={day} onChange={(e) => e.target.value && setDay(e.target.value)} /></span></label><label className="lb" style={{ width: 104 }}>Minutos<span className="field"><input inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, '').slice(0, 3))} placeholder="0" /></span></label></div></>}

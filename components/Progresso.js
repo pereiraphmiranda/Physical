@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Trash2, Camera, CalendarDays, FileText, Sparkles, History, Trophy } from 'lucide-react';
 import { workouts, since, totals, muscles, MUS, PER, fvol, fdur, nf, fdate, weekStart, ex, iso, fromIso, streak, history, sess, fw, W, toKg, unit, fpr, PRN, DAY } from '../lib/calc';
-import { all, put, del, useStore, addPhoto, newId } from '../lib/store';
+import { all, put, del, useStore, addPhoto, prepPhoto, newId } from '../lib/store';
 import { back, push, sheet, toast } from '../lib/nav';
 import { Page, Seg, Chips, Chart, Stats, Body, Num, ask } from './ui';
 import { WCard, Photo } from './Historico';
@@ -59,7 +59,7 @@ function MedForm({ m }) {
 function Fotos() {
   useStore();
   const [sel, setSel] = useState([]), l = all('photo').filter((p) => !p.wid).sort((a, b) => b.day.localeCompare(a.day) || b.id.localeCompare(a.id));
-  const add = async (e) => { try { for (const f of e.target.files) await addPhoto(f, { day: iso(f.lastModified || Date.now()) }); } catch { toast('Não consegui abrir essa foto'); } };
+  const add = async (e) => { try { for (const f of e.target.files) await addPhoto(await prepPhoto(f), { day: iso(f.lastModified || Date.now()) }); } catch (x) { toast(`Esta foto não abriu (${x?.name}: ${x?.message})`); } };
   const pick = (id) => setSel(sel.includes(id) ? sel.filter((s) => s !== id) : [...sel, id].slice(-2));
   const kg = (day) => all('measure').filter((m) => m.peso && m.day <= day).sort((a, b) => b.day.localeCompare(a.day))[0]?.peso;
   return <><label className="btn p"><Camera size={18} />Adicionar foto<input type="file" accept="image/*" multiple hidden onChange={add} /></label><p className="sm mut">{l.length > 1 ? 'Toque em duas fotos para comparar.' : 'As fotos são privadas. Só você consegue abrir, com o seu login.'}</p>

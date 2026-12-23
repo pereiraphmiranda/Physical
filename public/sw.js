@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para abrir sem internet
-const C = 'physical-v5', IMG = 'physical-img';
+const C = 'physical-v6', IMG = 'physical-img';
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const c = await caches.open(C), r = await fetch('/', { cache: 'reload' }), html = await r.clone().text();
   await c.put('/', r);

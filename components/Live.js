@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Settings, Trophy, Camera, X } from 'lucide-react';
+import { ChevronDown, Settings, Trophy, X } from 'lucide-react';
 import { ex, clock, totals, fvol, iso, records, fpr, PRN, workouts, streak, fw } from '../lib/calc';
 import { active, setActive, edit, useStore, cfg, setCfg, newId, put, get, addPhoto } from '../lib/store';
 import { back, push, home, toast } from '../lib/nav';
@@ -12,7 +12,7 @@ import Editor from './Editor';
 import Ajustes from './Ajustes';
 import { publish, flame } from '../lib/duo';
 import { other } from '../lib/user';
-import { Fogo } from './Dupla';
+import { Fogo, Fotos } from './Dupla';
 
 const ult = (w) => (w?.last && Date.now() - w.last > 15 * 60000 ? w.last + 60000 : Date.now()); // parou de mexer há muito tempo: usa a última série
 export function begin(w) {
@@ -92,8 +92,7 @@ function Save() {
   };
   return <div className="in"><header className="bar"><button className="ib" aria-label="Voltar ao treino" onClick={() => back()}><X size={22} /></button><div className="t">Salvar treino</div></header>
     <SaveForm v={v} set={setV} />
-    <div className="row wrap">{files.map((f, i) => <button key={i} aria-label="Remover foto" onClick={() => setFiles(files.filter((_, k) => k !== i))}><img alt="" src={URL.createObjectURL(f)} style={{ width: 76, height: 76, objectFit: 'cover', borderRadius: 10 }} /></button>)}
-      {files.length < 3 && <label className="btn s" style={{ width: 'auto' }}><Camera size={18} strokeWidth={1.6} />Foto<input type="file" accept="image/*" hidden multiple onChange={(e) => setFiles([...files, ...e.target.files].slice(0, 3))} /></label>}</div>
+    <Fotos files={files} set={setFiles} />
     {r && <label className="row sm"><input type="checkbox" checked={upd} onChange={(e) => setUpd(e.target.checked)} style={{ width: 22, height: 22, accentColor: 'var(--g)' }} />Atualizar a rotina com as cargas e séries de hoje</label>}
     <label className="row sm" style={{ alignItems: 'flex-start' }}><input type="checkbox" checked={pub} onChange={(e) => setPub(e.target.checked)} style={{ width: 22, height: 22, flex: 'none', accentColor: 'var(--g)' }} /><span>Publicar na Dupla<span className="mut" style={{ display: 'block' }}>{other().n} vai ver o treino, as fotos e o que você escreveu em "Como foi?"</span></span></label>
     <button className="btn p" disabled={busy} onClick={save}>{busy ? 'Salvando' : 'Salvar treino'}</button></div>;
